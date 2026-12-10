@@ -5,7 +5,7 @@ Bài kiểm tra môn **Lập trình trên thiết bị di động** (React Nativ
 - **Họ tên:** Võ Tiến Đạt
 - **Mã số sinh viên:** CDCNTT18B09
 - **Lớp:** CDCNTT18B
-- **Link Expo Snack (nếu có):** https://expo.dev/accounts/tiendatkh79/snacks
+- **Link Expo Snack:** https://expo.dev/accounts/tiendatkh79/snacks
 
 ## 1. Giới thiệu
 
