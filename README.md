@@ -103,9 +103,8 @@ function handleClear() {
 
 ## 7. Phần 4 – Kiểm thử
 
-> **Lưu ý:** cột "Kết quả quan sát" và "Kết luận" **chưa được điền** vì chưa chạy ứng dụng. Sau khi chạy trên Expo, hãy ghi lại kết quả thực tế và cập nhật bảng này.
 
-| Ca | Trạng thái ban đầu | Hành động | Kết quả mong đợi | Kết quả quan sát | Kết luận |
+| Ca | Trạng thái ban đầu | Hành động | Kết quả mong đợi | Kết quả quan sát |
 |---|---|---|---|---|---|
 | T1 – Dữ liệu hợp lệ | Mới mở app, ô nhập trống | Gõ `␣␣React Native␣␣` (2 dấu cách mỗi đầu), bấm Lưu | Hiện "Nội dung đã lưu: React Native", không có dấu cách thừa
 | T2 – Chuỗi rỗng | Đã lưu "React Native", ô nhập được xóa trống bằng bàn phím | Bấm Lưu | Kết quả vẫn là "Nội dung đã lưu: React Native", hiện dòng nhắc lỗi | _(Vui lòng nhập nội dung trước khi lưu.)_
