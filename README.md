@@ -1,83 +1,82 @@
-# Ghi nhớ nhanh – Ứng dụng React Native
+# Bài tập React Native – Ghi nhớ nhanh
 
-Bài kiểm tra môn **Lập trình trên thiết bị di động** (React Native / Expo).
+**Họ tên:** Võ Tiến Đạt  
+**Mã sinh viên:** CDCNTT18B09  
+**Lớp:** CĐ-CNTT18B  
 
-- **Họ tên:** Võ Tiến Đạt
-- **Mã số sinh viên:** CDCNTT18B09
-- **Lớp:** CDCNTT18B
-- **Link Expo Snack:** https://expo.dev/accounts/tiendatkh79/snacks
+**Link Expo Snack:** https://expo.dev/accounts/tiendatkh79/snacks
 
 ## 1. Giới thiệu
 
-"Ghi nhớ nhanh" là ứng dụng nhỏ gồm một ô nhập, nút **Lưu**, nút **Xóa** và vùng hiển thị kết quả. Ứng dụng không dùng API, đăng nhập hay cơ sở dữ liệu.
+Trong bài này, em làm một ứng dụng nhỏ có tên **Ghi nhớ nhanh** bằng React Native. Ứng dụng cho phép nhập nội dung, lưu lại để hiển thị và xóa nội dung khi không cần nữa.
 
-### Chức năng
+Giao diện gồm một ô nhập văn bản, nút Lưu, nút Xóa và một khu vực hiển thị nội dung đã lưu.
 
-- Hiển thị tiêu đề "Ghi nhớ nhanh", `TextInput`, nút "Lưu", nút "Xóa" và `Text` kết quả.
-- Ô nhập cập nhật theo thao tác người dùng, dữ liệu được quản lý bằng state (`useState`).
-- **Lưu:** hiển thị `Nội dung đã lưu: <giá trị>` sau khi loại khoảng trắng đầu/cuối. Nếu nội dung rỗng hoặc chỉ có khoảng trắng thì **không ghi đè** kết quả cũ và hiện dòng nhắc.
-- **Xóa:** làm rỗng ô nhập và kết quả, trở về "Chưa lưu nội dung".
+Bài tập này chủ yếu giúp em thực hành cách sử dụng `useState`, `TextInput` và xử lý sự kiện khi nhấn nút.
 
-## 2. Cấu trúc thư mục
+## 2. Các chức năng đã làm
 
-```
-.
-├── App.js       # Mã nguồn ứng dụng
-└── README.md    # Tài liệu này
-```
+- Nhập nội dung cần ghi nhớ vào ô nhập.
+- Nhấn **Lưu** để hiển thị nội dung đã nhập.
+- Nội dung được loại bỏ khoảng trắng ở đầu và cuối trước khi lưu.
+- Nếu chưa nhập nội dung hoặc chỉ nhập dấu cách, ứng dụng sẽ hiện thông báo nhắc nhập.
+- Khi lưu nội dung không hợp lệ, nội dung đã lưu trước đó vẫn được giữ nguyên.
+- Nhấn **Xóa** để làm trống cả ô nhập và phần nội dung đã lưu.
 
-## 3. Cách chạy
+## 3. Những kiến thức sử dụng
 
-**Cách 1: Expo Snack (nhanh nhất)**
-1. Mở [snack.expo.dev](https://snack.expo.dev).
-2. Xóa mã mẫu, dán toàn bộ nội dung `App.js` vào.
-3. Xem trước bằng web, Android hoặc iOS ngay trong Snack.
+Trong bài em sử dụng:
 
-**Cách 2: Expo cục bộ**
-```bash
-npx create-expo-app@latest ghi-nho-nhanh
-cd ghi-nho-nhanh
-# Thay nội dung App.js trong dự án bằng App.js của repository này
-npx expo start
-```
+- `useState`: Quản lý nội dung đang nhập, nội dung đã lưu và thông báo.
+- `TextInput`: Nhập nội dung từ bàn phím.
+- `Text`: Hiển thị tiêu đề, thông báo và kết quả.
+- `Pressable`: Tạo hai nút Lưu và Xóa.
+- `onChangeText`: Nhận nội dung khi người dùng nhập.
+- `onPress`: Gọi hàm khi người dùng nhấn nút.
+- `trim()`: Loại bỏ khoảng trắng ở đầu và cuối chuỗi.
 
-## 4. Phần 1 – Phân tích yêu cầu
+## 4. Các biến State
 
-**State cần quản lý**
+Em sử dụng ba state để quản lý dữ liệu:
 
-| State | Giá trị ban đầu | Vai trò |
+| Tên state | Giá trị ban đầu | Công dụng |
 |---|---|---|
-| `text` | `''` | Nội dung đang gõ trong ô nhập |
-| `savedText` | `''` | Nội dung đã lưu, hiển thị ở vùng kết quả |
-| `hint` | `''` | Lời nhắc khi bấm Lưu với nội dung không hợp lệ |
+| `text` | `''` | Lưu nội dung đang nhập |
+| `savedText` | `''` | Lưu nội dung đã được xác nhận |
+| `hint` | `''` | Hiển thị thông báo khi nhập chưa hợp lệ |
 
-Hai state `text` và `savedText` theo mẫu `name` / `displayName` ở Bài 2, mục 2.3.3 của tài liệu.
+Em tách `text` và `savedText` riêng để nội dung đang nhập không làm thay đổi ngay kết quả đã lưu.
 
-**Luồng xử lý**
-- **Nhập:** `onChangeText` cập nhật `text`, giao diện render lại.
-- **Lưu:** tính `text.trim()`. Nếu rỗng thì thoát sớm, giữ nguyên `savedText`. Nếu có nội dung thì cập nhật `savedText`.
-- **Xóa:** đặt `text`, `savedText`, `hint` về rỗng.
+## 5. Cách xử lý các nút
 
-**Đầu vào không hợp lệ:** ô nhập trống hoặc chỉ có dấu cách. Hàm `handleSave` thoát sớm, kết quả cũ được giữ nguyên và hiện dòng nhắc "Vui lòng nhập nội dung trước khi lưu."
+**Nút Lưu**
 
-> Ghi chú: tài liệu môn học không có ví dụ về `trim()`. Phần này làm theo yêu cầu của đề, dựa trên mẫu kiểm tra rỗng ở Bài 2.
+Khi nhấn Lưu, chương trình sử dụng `trim()` để kiểm tra nội dung. Nếu chuỗi sau khi loại bỏ khoảng trắng bị rỗng thì hiện thông báo và không cập nhật nội dung cũ.
 
-## 5. Phần 2 – Lập trình ứng dụng
+Nếu nội dung hợp lệ, chương trình cập nhật `savedText` và xóa thông báo.
 
-Toàn bộ mã nằm trong [`App.js`](./App.js). Các điểm chính:
+Đoạn code xử lý:
 
 ```jsx
 function handleSave() {
   const trimmed = text.trim();
+
   if (trimmed === '') {
     setHint('Vui lòng nhập nội dung trước khi lưu.');
-    return; // không ghi đè savedText cũ
+    return;
   }
+
   setSavedText(trimmed);
   setText(trimmed);
   setHint('');
 }
+```
 
+**Nút Xóa**
+
+Khi nhấn Xóa, cả ba state đều được đưa về chuỗi rỗng:
+
+```jsx
 function handleClear() {
   setText('');
   setSavedText('');
@@ -85,27 +84,71 @@ function handleClear() {
 }
 ```
 
-## 6. Phần 3 – Phát hiện và sửa lỗi
+## 6. Phần phát hiện và sửa lỗi
 
-Đoạn mã đề bài:
+Đề bài có đoạn code:
 
 ```jsx
 <Button title="Tăng" onPress={increase()} />
 ```
 
-- **Dòng lỗi:** `onPress={increase()}`.
-- **Nguyên nhân:** `increase()` là lời gọi hàm, chạy ngay khi component render và `onPress` nhận kết quả trả về (`undefined`) thay vì một hàm. Vì `increase` gọi `setCount` nên state đổi trong lúc render, gây render lại liên tục (vòng lặp vô hạn), React báo lỗi "Too many re-renders".
-- **Cách sửa:** truyền tham chiếu hàm, không gọi trực tiếp.
+Theo em, lỗi nằm ở phần `onPress={increase()}` vì dấu ngoặc làm cho hàm `increase` được gọi ngay khi component render, thay vì chờ người dùng nhấn nút.
+
+Nếu hàm `increase` có cập nhật state thì có thể dẫn đến việc render lặp lại và báo lỗi `Too many re-renders`.
+
+Cách sửa là truyền hàm vào `onPress` thay vì gọi hàm trực tiếp:
 
 ```jsx
 <Button title="Tăng" onPress={() => increase()} />
 ```
 
-## 7. Phần 4 – Kiểm thử
+## 7. Kiểm tra ứng dụng
 
-| Ca kiểm thử | Trạng thái ban đầu | Hành động | Kết quả mong đợi | Kết quả quan sát |
-|---|---|---|---|---|
-| T1 – Dữ liệu hợp lệ | Mới mở app, ô nhập trống | Gõ `  React Native  ` (2 dấu cách ở mỗi đầu), bấm **Lưu** | Hiện `Nội dung đã lưu: React Native`, không có dấu cách thừa. | Hiện `Nội dung đã lưu: React Native`, nội dung được loại bỏ khoảng trắng ở hai đầu. |
-| T2 – Chuỗi rỗng | Đã lưu `React Native`, ô nhập được xóa trống bằng bàn phím | Bấm **Lưu** | Kết quả vẫn là `Nội dung đã lưu: React Native`, hiện dòng nhắc lỗi. | Hiện thông báo: `Vui lòng nhập nội dung trước khi lưu.` Nội dung đã lưu trước đó không thay đổi. |
-| T3 – Chỉ có khoảng trắng | Đã lưu `React Native`, ô nhập chứa 5 dấu cách | Bấm **Lưu** | Kết quả vẫn là `Nội dung đã lưu: React Native`, hiện dòng nhắc lỗi. | Hiện thông báo: `Vui lòng nhập nội dung trước khi lưu.` Nội dung đã lưu trước đó không thay đổi. |
-| T4 – Thao tác Xóa | Đã lưu `React Native`, ô nhập đang chứa `Học bài` | Bấm **Xóa** | Ô nhập rỗng, kết quả về `Chưa lưu nội dung`. | Ô nhập được làm trống, kết quả hiển thị `Chưa lưu nội dung`. |
+Em sử dụng các trường hợp sau để kiểm tra chức năng:
+
+| Trường hợp | Thao tác | Kết quả |
+|---|---|---|
+| T1 – Nhập nội dung | Nhập `React Native` rồi nhấn Lưu | Hiển thị nội dung đã lưu. |
+| T2 – Để trống | Xóa nội dung đang nhập rồi nhấn Lưu | Hiện thông báo nhắc nhập, nội dung cũ vẫn còn. |
+| T3 – Chỉ nhập dấu cách | Nhập một số dấu cách rồi nhấn Lưu | Hiện thông báo nhắc nhập, nội dung cũ vẫn còn. |
+| T4 – Xóa dữ liệu | Nhấn nút Xóa | Ô nhập và nội dung đã lưu đều trở về rỗng. |
+
+## 8. Cấu trúc thư mục
+
+Bài tập này sử dụng cấu trúc đơn giản, gồm hai file:
+
+```text
+GhiNhoNhanh/
+├── App.js
+└── README.md
+```
+
+- `App.js`: Chứa giao diện và các hàm xử lý của ứng dụng.
+- `README.md`: Ghi lại nội dung và cách thực hiện bài tập.
+
+## 9. Cách chạy ứng dụng
+
+**Chạy bằng Expo Snack:**
+
+1. Truy cập https://snack.expo.dev/.
+2. Tạo Snack mới.
+3. Dán nội dung code vào file `App.js`.
+4. Chọn thiết bị xem trước để chạy ứng dụng.
+
+**Chạy trên máy tính:**
+
+Nếu đã có môi trường Expo, mở terminal tại thư mục dự án và chạy:
+
+```bash
+npx expo start
+```
+
+Sau đó chọn thiết bị hoặc mở ứng dụng bằng Expo Go để xem kết quả.
+
+---
+
+![Kết Quả khi lưu](screenshots/KetQua_Luu.png)
+
+---
+
+![Kết Quả khi Xóa](screenshots/KetQua_Xoa.png)
