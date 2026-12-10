@@ -103,10 +103,9 @@ function handleClear() {
 
 ## 7. Phần 4 – Kiểm thử
 
-
-| Ca | Trạng thái ban đầu | Hành động | Kết quả mong đợi | Kết quả quan sát |
-|---|---|---|---|---|---|
-| T1 – Dữ liệu hợp lệ | Mới mở app, ô nhập trống | Gõ `␣␣React Native␣␣` (2 dấu cách mỗi đầu), bấm Lưu | Hiện "Nội dung đã lưu: React Native", không có dấu cách thừa
-| T2 – Chuỗi rỗng | Đã lưu "React Native", ô nhập được xóa trống bằng bàn phím | Bấm Lưu | Kết quả vẫn là "Nội dung đã lưu: React Native", hiện dòng nhắc lỗi | _(Vui lòng nhập nội dung trước khi lưu.)_
-| T3 – Chỉ có khoảng trắng | Đã lưu "React Native", ô nhập chứa 5 dấu cách | Bấm Lưu | Kết quả vẫn là "Nội dung đã lưu: React Native", hiện dòng nhắc lỗi | _(Vui lòng nhập nội dung trước khi lưu.)_
-| T4 – Thao tác Xóa | Đã lưu "React Native", ô nhập đang chứa "Học bài" | Bấm Xóa | Ô nhập rỗng, kết quả về "Chưa lưu nội dung"
+| Ca kiểm thử | Trạng thái ban đầu | Hành động | Kết quả mong đợi | Kết quả quan sát |
+|---|---|---|---|---|
+| T1 – Dữ liệu hợp lệ | Mới mở app, ô nhập trống | Gõ `  React Native  ` (2 dấu cách ở mỗi đầu), bấm **Lưu** | Hiện `Nội dung đã lưu: React Native`, không có dấu cách thừa. | Hiện `Nội dung đã lưu: React Native`, nội dung được loại bỏ khoảng trắng ở hai đầu. |
+| T2 – Chuỗi rỗng | Đã lưu `React Native`, ô nhập được xóa trống bằng bàn phím | Bấm **Lưu** | Kết quả vẫn là `Nội dung đã lưu: React Native`, hiện dòng nhắc lỗi. | Hiện thông báo: `Vui lòng nhập nội dung trước khi lưu.` Nội dung đã lưu trước đó không thay đổi. |
+| T3 – Chỉ có khoảng trắng | Đã lưu `React Native`, ô nhập chứa 5 dấu cách | Bấm **Lưu** | Kết quả vẫn là `Nội dung đã lưu: React Native`, hiện dòng nhắc lỗi. | Hiện thông báo: `Vui lòng nhập nội dung trước khi lưu.` Nội dung đã lưu trước đó không thay đổi. |
+| T4 – Thao tác Xóa | Đã lưu `React Native`, ô nhập đang chứa `Học bài` | Bấm **Xóa** | Ô nhập rỗng, kết quả về `Chưa lưu nội dung`. | Ô nhập được làm trống, kết quả hiển thị `Chưa lưu nội dung`. |
